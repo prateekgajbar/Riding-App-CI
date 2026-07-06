@@ -20,23 +20,13 @@ app.get("/health", (req, res) => {
   res.json({ service: "api-gateway", status: "UP" });
 });
 
-const proxyRoutes = {
-  "/api/auth": process.env.AUTH_SERVICE,
-  "/api/users": process.env.USER_SERVICE,
-  "/api/drivers": process.env.DRIVER_SERVICE,
-  "/api/rides": process.env.RIDE_SERVICE,
-  "/api/payments": process.env.PAYMENT_SERVICE,
-  "/api/location": process.env.LOCATION_SERVICE,
-  "/api/notifications": process.env.NOTIFICATION_SERVICE,
-};
-
-for (const [path, target] of Object.entries(proxyRoutes)) {
-  if (!target) {
-    console.warn(`Warning: no target configured for ${path}`);
-    continue;
-  }
-  app.use(path, createProxyMiddleware({ target, changeOrigin: true }));
-}
+app.use("/api/auth", createProxyMiddleware({ target: process.env.AUTH_SERVICE, changeOrigin: true }));
+app.use("/api/users", createProxyMiddleware({ target: process.env.USER_SERVICE, changeOrigin: true }));
+app.use("/api/drivers", createProxyMiddleware({ target: process.env.DRIVER_SERVICE, changeOrigin: true }));
+app.use("/api/rides", createProxyMiddleware({ target: process.env.RIDE_SERVICE, changeOrigin: true }));
+app.use("/api/payments", createProxyMiddleware({ target: process.env.PAYMENT_SERVICE, changeOrigin: true }));
+app.use("/api/location", createProxyMiddleware({ target: process.env.LOCATION_SERVICE, changeOrigin: true }));
+app.use("/api/notifications", createProxyMiddleware({ target: process.env.NOTIFICATION_SERVICE, changeOrigin: true }));
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
