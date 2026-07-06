@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+coverage/
+dist/
+*.swp
+*.swo
+*~
+.DS_Store

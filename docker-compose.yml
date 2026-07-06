@@ -1,0 +1,124 @@
+version: "3.9"
+
+x-common-env: &common-env
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_NAME: ridedb
+  DB_USER: rideapp
+  DB_PASSWORD: devpassword
+  JWT_SECRET: dev_only_change_me
+  INTERNAL_SERVICE_KEY: dev_only_internal_key
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rideapp
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: ridedb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rideapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build: ./auth-service
+    environment:
+      <<: *common-env
+      PORT: 8081
+    ports: ["8081:8081"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  user-service:
+    build: ./user-service
+    environment:
+      <<: *common-env
+      PORT: 8082
+    ports: ["8082:8082"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  driver-service:
+    build: ./driver-service
+    environment:
+      <<: *common-env
+      PORT: 8083
+    ports: ["8083:8083"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ride-service:
+    build: ./ride-service
+    environment:
+      <<: *common-env
+      PORT: 8084
+    ports: ["8084:8084"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  payment-service:
+    build: ./payment-service
+    environment:
+      <<: *common-env
+      PORT: 8085
+      RIDE_SERVICE: http://ride-service:8084
+    ports: ["8085:8085"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ride-service:
+        condition: service_started
+
+  location-service:
+    build: ./location-service
+    environment:
+      <<: *common-env
+      PORT: 8086
+    ports: ["8086:8086"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  notification-service:
+    build: ./notification-service
+    environment:
+      <<: *common-env
+      PORT: 8087
+    ports: ["8087:8087"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-gateway:
+    build: ./api-gateway
+    environment:
+      PORT: 8080
+      AUTH_SERVICE: http://auth-service:8081
+      USER_SERVICE: http://user-service:8082
+      DRIVER_SERVICE: http://driver-service:8083
+      RIDE_SERVICE: http://ride-service:8084
+      PAYMENT_SERVICE: http://payment-service:8085
+      LOCATION_SERVICE: http://location-service:8086
+      NOTIFICATION_SERVICE: http://notification-service:8087
+    ports: ["8080:8080"]
+    depends_on:
+      - auth-service
+      - user-service
+      - driver-service
+      - ride-service
+      - payment-service
+      - location-service
+      - notification-service
+
+volumes:
+  postgres_data:
