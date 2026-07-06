@@ -126,6 +126,6 @@ jobs:
           push: true
           tags: |
             ${{ env.DOCKERHUB_NAMESPACE }}/${{ matrix.service }}:latest
-            ${{ env.DOCKERHUB_NAMESPACE }}/${{ matrix.service }}:${{ github.sha }}
+            ${{ env.DOCKERHUB_NAMESPACE }}/${{ matrix.service }}:v1
           cache-from: type=gha
           cache-to: type=gha,mode=max
