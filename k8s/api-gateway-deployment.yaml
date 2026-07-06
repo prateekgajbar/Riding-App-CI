@@ -16,7 +16,7 @@ spec:
       containers:
       - name: api-gateway
         image: pratikgajbar/api-gateway:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8080
         envFrom:

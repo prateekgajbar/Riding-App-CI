@@ -16,7 +16,7 @@ spec:
       containers:
       - name: notification-service
         image: pratikgajbar/notification-service:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8087
         envFrom:

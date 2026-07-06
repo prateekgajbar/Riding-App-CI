@@ -16,7 +16,7 @@ spec:
       containers:
       - name: driver-service
         image: pratikgajbar/driver-service:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8083
         envFrom:

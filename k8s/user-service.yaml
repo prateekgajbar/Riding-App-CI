@@ -16,7 +16,7 @@ spec:
       containers:
       - name: user-service
         image: pratikgajbar/user-service:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8082
         envFrom:

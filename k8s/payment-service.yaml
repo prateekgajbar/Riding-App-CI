@@ -16,7 +16,7 @@ spec:
       containers:
       - name: payment-service
         image: pratikgajbar/payment-service:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8085
         envFrom:

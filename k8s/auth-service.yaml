@@ -16,7 +16,7 @@ spec:
       containers:
       - name: auth-service
         image: pratikgajbar/auth-service:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8081
         envFrom:

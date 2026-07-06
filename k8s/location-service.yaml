@@ -16,7 +16,7 @@ spec:
       containers:
       - name: location-service
         image: pratikgajbar/location-service:v1
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         ports:
         - containerPort: 8086
         envFrom:
